@@ -1,0 +1,81 @@
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+
+function App() {
+    const [symbol, setSymbol] = useState('infy');
+    const [articles, setArticles] = useState();
+    const [stockData, setStockData] = useState(null);
+    const [error, setError] = useState('');
+
+    const handleSearch = async () => {
+        try {
+            const response = await axios.get(`http://localhost:5001/api/stock/${symbol}`);
+            const newsResponse = await axios.get(`http://localhost:5001/api/news/${symbol}`);
+            setArticles(newsResponse.data)
+            setStockData(response.data);
+            setError('');
+        } catch (err) {
+            setError('Could not fetch data. Please try again.');
+            setStockData(null);
+        }
+    };
+
+    const checkFake = async () =>{
+        console.log(articles.articles[0]);
+        const response = await axios.post(
+            'https://api-inference.huggingface.co/models/bhadresh-savani/fake-news-bert',
+            //'https://api-inference.huggingface.co/models/bhadresh-savani/bert-base-uncased-fake-news',
+            {
+              inputs: articles.articles[0],
+            },
+            {
+              headers: {
+                Authorization: `Bearer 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`,  // Replace with your Hugging Face API Key
+              },
+            }
+          );
+        // const testResponse = await axios.request({
+        //     url: 'api/detect-fake-news/',
+        //     method: 'post',
+        //     baseURL: `http://localhost:5001`,
+        //     data: articles.articles[0],
+        // }).then(
+        //     // requestSuccess, requestFailure
+        // );
+        
+        // axios.post(`http://localhost:5001/`,{
+        //     data:{article: articles.articles[0]}
+        // });
+        console.log(response)
+    }
+
+    useEffect(()=>{
+        if(articles && articles.articles.length){
+            checkFake()
+        }
+    },[articles])
+
+    return (
+        <div className="App">
+            <h1>Stock Market Tracker</h1>
+            <input
+                type="text"
+                value={symbol}
+                onChange={(e) => setSymbol(e.target.value)}
+                placeholder="Enter stock symbol (e.g., AAPL)"
+            />
+            <button onClick={handleSearch}>Search</button>
+
+            {error && <div className="error">{error}</div>}
+
+            {stockData && (
+                <div>
+                    <h2>Stock Data for {symbol.toUpperCase()}</h2>
+                    <pre>{JSON.stringify(stockData, null, 2)}</pre>
+                </div>
+            )}
+        </div>
+    );
+}
+
+export default App;
