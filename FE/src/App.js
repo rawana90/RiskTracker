@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { addOrganisation, addNews } from './dbUtility/indexedDB';
+import { fetchNews, analyzeSentiment } from './api';
+import NewsList from './components/NewsList';
+import SentimentChart from './components/charts/SentimentChart';
+import PredictionChart from './components/charts/PredictionChart';
+
 
 function App() {
     const [symbol, setSymbol] = useState('infy');
@@ -7,12 +13,30 @@ function App() {
     const [stockData, setStockData] = useState(null);
     const [error, setError] = useState('');
 
+    const [ticker, setTicker] = useState('');
+    const [news, setNews] = useState([]);
+    const [sentiments, setSentiments] = useState([]);
+
+    const handleFetch = async () => {
+        const articles = await fetchNews(ticker);
+        const sentiments = articles.slice(0, 5).map(article => ({
+          ...article,
+          sentiment: analyzeSentiment(article.title + ' ' + article.description),
+        }));
+        setNews(sentiments);
+        setSentiments(sentiments.map((a, i) => ({
+          day: `Day ${i + 1}`,
+          sentiment: a.sentiment === 'Positive' ? 1 : a.sentiment === 'Negative' ? -1 : 0
+        })));
+      };
+    
+
     const handleSearch = async () => {
         try {
-            const response = await axios.get(`http://localhost:5001/api/stock/${symbol}`);
+            //const response = await axios.get(`http://localhost:5001/api/stock/${symbol}`);
             const newsResponse = await axios.get(`http://localhost:5001/api/news/${symbol}`);
             setArticles(newsResponse.data)
-            setStockData(response.data);
+            //setStockData(response.data);
             setError('');
         } catch (err) {
             setError('Could not fetch data. Please try again.');
@@ -55,6 +79,7 @@ function App() {
         }
     },[articles])
 
+
     return (
         <div className="App">
             <h1>Stock Market Tracker</h1>
@@ -74,7 +99,15 @@ function App() {
                     <pre>{JSON.stringify(stockData, null, 2)}</pre>
                 </div>
             )}
-        </div>
+            <div style={{ padding: '2rem' }}>
+            <h1>5-Day Stock Prediction</h1>
+            <input type="text" placeholder="Enter Ticker (e.g. AAPL)" value={ticker} onChange={(e) => setTicker(e.target.value)} />
+            <button onClick={handleFetch}>Analyze</button>
+            <NewsList news={news} />
+            <SentimentChart data={sentiments} />
+            <PredictionChart data={sentiments} />
+    </div>
+      </div>
     );
 }
 

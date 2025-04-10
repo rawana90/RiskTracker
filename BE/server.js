@@ -20,22 +20,22 @@ const client = new InferenceClient({
 
 
 // Route to get stock data
-app.get('/api/stock/:symbol', async (req, res) => {
-    const symbol = req.params.symbol;
-    try {
-        const response = await axios.get(BASE_URL, {
-            params: {
-                function: 'TIME_SERIES_MONTHLY',
-                symbol: symbol,
-                interval: '5min',
-                apikey: "1BEHCJIA7W9QMFVC"// RICC4AR3W8JJ3AO6   
-            }
-        });
-        res.json(response.data);
-    } catch (error) {
-        res.status(500).json({ message: 'Error fetching stock data' });
-    }
-});
+// app.get('/api/stock/:symbol', async (req, res) => {
+//     const symbol = req.params.symbol;
+//     try {
+//         const response = await axios.get(BASE_URL, {
+//             params: {
+//                 function: 'TIME_SERIES_MONTHLY',
+//                 symbol: symbol,
+//                 interval: '5min',
+//                 apikey: "1BEHCJIA7W9QMFVC"// RICC4AR3W8JJ3AO6   
+//             }
+//         });
+//         res.json(response.data);
+//     } catch (error) {
+//         res.status(500).json({ message: 'Error fetching stock data' });
+//     }
+// });
 
 app.get('/api/news/:query', async (req, res) => {
     const query = req.params.query;
