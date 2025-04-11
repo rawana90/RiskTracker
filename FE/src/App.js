@@ -82,30 +82,28 @@ function App() {
   return (
     <div className="App">
       <h1>Stock Market Tracker</h1>
-      <input
+      {/* <input
         type="text"
         value={symbol}
         onChange={(e) => setSymbol(e.target.value)}
         placeholder="Enter stock symbol (e.g., AAPL)"
       />
-      <button onClick={handleSearch}>Search</button>
-
+      <button onClick={handleSearch}>Search</button> */}
       {error && <div className="error">{error}</div>}
-
-      {stockData && (
+      {/* {stockData && (
         <div>
           <h2>Stock Data for {symbol.toUpperCase()}</h2>
           <pre>{JSON.stringify(stockData, null, 2)}</pre>
         </div>
-      )}
-      <div style={{ padding: '2rem' }}>
+      )} */}
+      {/* <div style={{ padding: '2rem' }}>
         <h1>5-Day Stock Prediction</h1>
         <input type="text" placeholder="Enter Ticker (e.g. AAPL)" value={ticker} onChange={(e) => setTicker(e.target.value)} />
         <button onClick={handleFetch}>Analyze</button>
-        {/* <NewsList news={news} />
+        <NewsList news={news} />
         <SentimentChart data={sentiments} />
-        <PredictionChart data={sentiments} /> */}
-      </div>
+        <PredictionChart data={sentiments} />
+      </div> */}
       <Dashboard news={news} setNews={setNews} sentiments={sentiments} setSentiments={setSentiments} handleFetch={handleFetch} ticker={ticker} setTicker={setTicker} stockData={stockData} setStockData={setStockData} handleSearch={handleSearch} symbol={symbol} setSymbol={setSymbol} articles={articles} setArticles={setArticles}  />
     </div>
   );
