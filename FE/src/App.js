@@ -77,8 +77,6 @@ function App() {
     }
   }, [articles])
 
-  console.log(news, stockData, sentiments, ticker, articles);
-
   return (
     <div className="App">
       <h1>Stock Market Tracker</h1>
