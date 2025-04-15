@@ -18,7 +18,7 @@ const Dashboard = ({news, sentiments, ticker, setNews, setSentiments, setTicker,
           <div className="flex-1 space-y-8">
             <StockChart sentiments={sentiments}/>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <SentimentChart sentiments={sentiments}/>
+              <SentimentChart currentScore={45}/>
               <PredictionChart sentiments={sentiments}/>
             </div>
           </div>
