@@ -2,7 +2,7 @@ import React from "react";
 
 const LatestNews = ({articles}) => {
   return(
-  <div className="bg-white rounded-lg shadow p-6 h-auto max-h-96 overflow-y-scroll">
+  <div className="bg-white rounded-lg shadow p-6 h-auto max-h-[640px] overflow-y-auto">
     <p className="text-lg font-medium text-gray-900 mb-6">Latest News</p>
     {!articles && <h3 className="text-md font-small text-gray mb-6">Please search a stock</h3>}
     <div className="space-y-6">
