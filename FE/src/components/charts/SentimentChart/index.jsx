@@ -1,73 +1,122 @@
-import React, { useEffect, useRef } from 'react';
-import * as echarts from 'echarts';
+import React, { useEffect, useRef } from "react";
+import * as echarts from "echarts";
 
-const SentimentChart = () => {
+const SentimentChart = ({ currentScore = 0 }) => {
   const chartRef = useRef(null);
+  const chartInstance = useRef(null);
 
   useEffect(() => {
-    const chart = echarts.init(chartRef.current);
+    if (chartRef.current) {
+      chartInstance.current = echarts.init(chartRef.current);
+      const sentimentOption = {
+        animation: true,
+        series: [
+          {
+            type: "gauge",
+            startAngle: 180,
+            endAngle: 0,
+            min: 0,
+            max: 100,
+            radius: "90%",
+            center: ["50%", "75%"],
+            progress: {
+              show: true,
+              width: 30,
+            },
+            pointer: {
+              show: true,
+              length: "60%",
+              width: 6,
+              itemStyle: {
+                color: "#1e3a8a",
+              },
+            },
+            axisLine: {
+              lineStyle: {
+                width: 30,
+                color: [
+                  [0.3, "#e63946"],
+                  [0.6, "#f1fa3c"],
+                  [1, "#2a9d8f"],
+                ],
+              },
+            },
+            axisTick: {
+              show: false,
+            },
+            splitLine: {
+              show: false,
+            },
+            axisLabel: {
+              show: true,
+              distance: -45,
+              fontSize: 12,
+              color: "#999",
+              formatter: function (value) {
+                if (
+                  value === 0 ||
+                  value === 20 ||
+                  value === 40 ||
+                  value === 60 ||
+                  value === 80 ||
+                  value === 100
+                ) {
+                  return value.toString();
+                }
+                return "";
+              },
+            },
+            anchor: {
+              show: true,
+              showAbove: true,
+              size: 12,
+              itemStyle: {
+                color: "#1e3a8a",
+                borderWidth: 2,
+                borderColor: "#fff",
+              },
+            },
+            title: {
+              show: false,
+            },
+            detail: {
+              valueAnimation: true,
+              fontSize: 36,
+              offsetCenter: [0, "20%"],
+              color: "#2a9d8f",
+              formatter: "{value}",
+            },
+            data: [
+              {
+                value: currentScore,
+              },
+            ],
+          },
+        ],
+      };
+      chartInstance.current.setOption(sentimentOption);
 
-    chart.setOption({
-      animation: false,
-      series: [{
-        type: 'gauge',
-        startAngle: 180,
-        endAngle: 0,
-        min: 0,
-        max: 100,
-        splitNumber: 10,
-        axisLine: {
-          lineStyle: {
-            width: 6,
-            color: [
-              [0.2, '#ff4d4f'],
-              [0.4, '#faad14'],
-              [0.8, '#52c41a'],
-              [1, '#1890ff']
-            ]
-          }
-        },
-        pointer: {
-          icon: 'path://M12.8,0.7l12,40.1H0.7L12.8,0.7z',
-          length: '12%',
-          width: 20,
-          offsetCenter: [0, '-60%'],
-          itemStyle: { color: 'auto' }
-        },
-        axisTick: {
-          length: 12,
-          lineStyle: { color: 'auto', width: 2 }
-        },
-        splitLine: {
-          length: 20,
-          lineStyle: { color: 'auto', width: 3 }
-        },
-        axisLabel: {
-          color: '#464646',
-          fontSize: 20,
-          distance: -60,
-          formatter: val => (val === 0 || val === 100 ? val : '')
-        },
-        detail: {
-          fontSize: 50,
-          offsetCenter: [0, '0%'],
-          valueAnimation: true,
-          formatter: val => Math.round(val),
-          color: 'auto'
-        },
-        data: [{ value: 75, name: '' }]
-      }]
-    });
+      const resizeHandler = () => {
+        chartInstance.current?.resize();
+      };
 
-    const resizeObserver = () => chart.resize();
-    window.addEventListener('resize', resizeObserver);
-    return () => window.removeEventListener('resize', resizeObserver);
-  }, []);
+      window.addEventListener("resize", resizeHandler);
+
+      return () => {
+        window.removeEventListener("resize", resizeHandler);
+        chartInstance.current?.dispose();
+      };
+    }
+
+    return () => {};
+  }, [currentScore]);
 
   return (
     <div className="bg-white rounded-lg shadow p-6">
-      <h3 className="text-lg font-medium text-gray-900 mb-6">Sentiment Analysis</h3>
-      <div ref={chartRef} style={{ height: 300 }} />
+      <h2 className="text-xl font-semibold text-gray-900 mb-4">
+        Sentiment Analysis
+      </h2>
+      <div ref={chartRef} className="w-full h-64" />
     </div>
   );
 };
