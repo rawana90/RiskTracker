@@ -79,7 +79,6 @@ function App() {
 
   return (
     <div className="App">
-      <h1>Stock Market Tracker</h1>
       {/* <input
         type="text"
         value={symbol}
