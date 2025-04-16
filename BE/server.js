@@ -9,6 +9,7 @@ dotenv.config();
 const app = express();
 const PORT = 5001;
 app.use(cors());
+app.use(express.json()); 
 
 // API key for Alpha Vantage or Yahoo Finance API
 const BASE_URL = 'https://www.alphavantage.co/query';
@@ -60,6 +61,31 @@ app.post('/api/detect-fake-news', async (req, res) => {
     } catch (error) {
       res.status(500).json({ error: 'Error in fake news detection' });
     }
+  });
+
+  app.post('/api/detect-fake-news2', async (req, res) => {
+    async function query(data) {
+      const response = await fetch(
+          "https://router.huggingface.co/hf-inference/models/jy46604790/Fake-News-Bert-Detect",
+          {
+              headers: {
+                  Authorization: "Bearer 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",
+                  "Content-Type": "application/json",
+              },
+              method: "POST",
+              body: JSON.stringify(data),
+          }
+      );
+      const result = await response.json();
+      return result;
+  }
+    let queryRes;
+
+  await query({ inputs: req.body.title }).then((response) => {
+    queryRes = JSON.stringify(response);
+  });
+
+  res.json({ label: queryRes })
   });
 
 // Start server
