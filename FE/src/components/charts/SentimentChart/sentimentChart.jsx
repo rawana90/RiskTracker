@@ -11,13 +11,21 @@ const SentimentChart = ({ sentiments }) => {
   const totalSentimentScore = sentiments.reduce((sum, item) => sum + item.sentiment, 0);
   const averageSentiment = totalSentimentScore / sentiments.length;
   const scaledAverageSentiment = ((averageSentiment - minSentiment) / range) * 100;
-  console.log("Average Sentiment (out of 100):", scaledAverageSentiment);
 
-  const currentScore = isNaN(scaledAverageSentiment) ? 30 : scaledAverageSentiment;
-  
+  const currentScore = isNaN(scaledAverageSentiment) ? 10 : scaledAverageSentiment;
+
+  const getScoreColor = (score) => {
+    if (score < 30) return "#e63946";
+    if (score < 60) return "#f1fa3c";
+    return "#2a9d8f";
+  };
+
   useEffect(() => {
     if (chartRef.current) {
       chartInstance.current = echarts.init(chartRef.current);
+
+      const color = getScoreColor(currentScore);
+
       const sentimentOption = {
         animation: true,
         series: [
@@ -32,13 +40,16 @@ const SentimentChart = ({ sentiments }) => {
             progress: {
               show: true,
               width: 30,
+              itemStyle: {
+                color: 'transparent',
+              },
             },
             pointer: {
               show: true,
               length: "60%",
               width: 6,
               itemStyle: {
-                color: "#1e3a8a",
+                color: color,
               },
             },
             axisLine: {
@@ -63,14 +74,7 @@ const SentimentChart = ({ sentiments }) => {
               fontSize: 12,
               color: "#999",
               formatter: function (value) {
-                if (
-                  value === 0 ||
-                  value === 20 ||
-                  value === 40 ||
-                  value === 60 ||
-                  value === 80 ||
-                  value === 100
-                ) {
+                if ([0, 20, 40, 60, 80, 100].includes(value)) {
                   return value.toString();
                 }
                 return "";
@@ -81,7 +85,7 @@ const SentimentChart = ({ sentiments }) => {
               showAbove: true,
               size: 12,
               itemStyle: {
-                color: "#1e3a8a",
+                color: color,
                 borderWidth: 2,
                 borderColor: "#fff",
               },
@@ -93,7 +97,7 @@ const SentimentChart = ({ sentiments }) => {
               valueAnimation: true,
               fontSize: 36,
               offsetCenter: [0, "20%"],
-              color: "#2a9d8f",
+              color: color,
               formatter: "{value}",
             },
             data: [
@@ -104,6 +108,7 @@ const SentimentChart = ({ sentiments }) => {
           },
         ],
       };
+
       chartInstance.current.setOption(sentimentOption);
 
       const resizeHandler = () => {
@@ -126,7 +131,7 @@ const SentimentChart = ({ sentiments }) => {
       <h2 className="text-xl font-semibold text-gray-900 mb-4">
         Sentiment Analysis
       </h2>
-      <div ref={chartRef} className="w-full h-64" />
+      <div ref={chartRef} className="w-full h-[280px]" />
     </div>
   );
 };

@@ -28,7 +28,7 @@ const PredictionChart = ({ sentiments, symbol, stockData }) => {
       animation: false,
       tooltip: {
         trigger: 'axis',
-        valueFormatter: (value) => `$${value?.toFixed(2)}`,
+        valueFormatter: (value) => `INR ${value?.toFixed(2)}`,
         backgroundColor: '#1f2937',
         borderColor: '#6366f1',
         borderWidth: 1,
@@ -38,11 +38,11 @@ const PredictionChart = ({ sentiments, symbol, stockData }) => {
           lineStyle: { color: '#6366f1', width: 1.5 },
         },
       },
-      grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+      grid: { left: '3%', right: '8%', bottom: '3%', containLabel: true },
       xAxis: {
         type: 'category',
         data: daysData.length > 0 ? daysData : ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'],
-        axisLabel: { interval: 'auto', rotate: 45 },
+        axisLabel: { interval: 'auto', rotate: 45, color: '#6b7280' },
         axisLine: { lineStyle: { color: '#d1d5db' } },
       },
       yAxis: {
@@ -83,7 +83,7 @@ const PredictionChart = ({ sentiments, symbol, stockData }) => {
   return (
     <div className="bg-white rounded-lg shadow p-6">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-medium text-gray-900 mb-6">
+        <h3 className="text-xl font-semibold text-gray-900 mb-6">
           {symbol} Predicted Stock Price
         </h3>
         <div className="flex items-center">
