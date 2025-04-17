@@ -11,71 +11,88 @@ function App() {
   const [stockData, setStockData] = useState(null);
   const [error, setError] = useState('');
 
-  const [ticker, setTicker] = useState('');
+  const [ticker, setTicker] = useState('infy');
   const [news, setNews] = useState([]);
   const [sentiments, setSentiments] = useState([]);
 
-  const handleFetch = async () => {
-    const articles = await fetchNews(ticker);
-    const sentiments = articles.slice(0, 5).map(article => ({
-      ...article,
-      sentiment: analyzeSentiment(article.title + ' ' + article.description),
-    }));
-    setNews(sentiments);
-    setSentiments(sentiments.map((a, i) => ({
-      day: `Day ${i + 1}`,
-      sentiment: a.sentiment === 'Positive' ? 1 : a.sentiment === 'Negative' ? -1 : 0
-    })));
-  };
+  // const handleFetch = async () => {
+  //   const articles = await fetchNews(ticker);
+    
+  //   const sentiments = articles.data.slice(0, 5).map(article => ({
+  //     ...article,
+  //     sentiment: analyzeSentiment(article.title + ' ' + article.description),
+  //   }));
+  //   setNews(sentiments);
+  //   setSentiments(sentiments.map((a, i) => ({
+  //     day: `Day ${i + 1}`,
+  //     sentiment: a.sentiment === 'Positive' ? 1 : a.sentiment === 'Negative' ? -1 : 0
+  //   })));
+  // };
 
+  useEffect(()=>{
+    const handleFetch = async () => {
+      const articles = await fetchNews(ticker);
+      setArticles(articles);
+      const sentiments = articles.data.slice(0, 5).map(article => ({
+        ...article,
+        sentiment: analyzeSentiment(article.title + ' ' + article.description),
+      }));
+      setNews(sentiments);
+      setSentiments(sentiments.map((a, i) => ({
+        day: `Day ${i + 1}`,
+        sentiment: a.sentiment === 'Positive' ? 1 : a.sentiment === 'Negative' ? -1 : 0
+      })));
+    };
+    handleFetch()
+  },[ticker])
 
-  const handleSearch = async () => {
-    try {
-      //const response = await axios.get(`http://localhost:5001/api/stock/${symbol}`);
-      const newsResponse = await axios.get(`http://localhost:5001/api/news/${symbol}`);
-      setArticles(newsResponse.data)
-      //setStockData(response.data);
-      setError('');
-    } catch (err) {
-      setError('Could not fetch data. Please try again.');
-      setStockData(null);
-    }
-  };
+  // const handleSearch = async () => {
+  //   try {
+  //     //const response = await axios.get(`http://localhost:5001/api/stock/${symbol}`);
+  //     const newsResponse = await axios.get(`http://localhost:5001/api/news/${symbol}`);
+  //     setArticles(newsResponse.data)
+  //     //setStockData(response.data);
+  //     setError('');
+  //   } catch (err) {
+  //     setError('Could not fetch data. Please try again.');
+  //     setStockData(null);
+  //   }
+  // };
 
-  const checkFake = async () => {
-    console.log(articles.articles[0]);
-    const response = await axios.post(
-      'https://api-inference.huggingface.co/models/bhadresh-savani/fake-news-bert',
-      //'https://api-inference.huggingface.co/models/bhadresh-savani/bert-base-uncased-fake-news',
-      {
-        inputs: articles.articles[0],
-      },
-      {
-        headers: {
-          Authorization: `Bearer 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`,  // Replace with your Hugging Face API Key
-        },
-      }
-    );
-    // const testResponse = await axios.request({
-    //     url: 'api/detect-fake-news/',
-    //     method: 'post',
-    //     baseURL: `http://localhost:5001`,
-    //     data: articles.articles[0],
-    // }).then(
-    //     // requestSuccess, requestFailure
-    // );
+  // const checkFake = async () => {
+  //   console.log(articles.articles[0]);
+  //   const response = await axios.post(
+  //     'https://api-inference.huggingface.co/models/bhadresh-savani/fake-news-bert',
+  //     //'https://api-inference.huggingface.co/models/bhadresh-savani/bert-base-uncased-fake-news',
+  //     {
+  //       inputs: articles.articles[0],
+  //     },
+  //     {
+  //       headers: {
+  //         Authorization: `Bearer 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`,  // Replace with your Hugging Face API Key
+  //       },
+  //     }
+  //   );
+  //   // const testResponse = await axios.request({
+  //   //     url: 'api/detect-fake-news/',
+  //   //     method: 'post',
+  //   //     baseURL: `http://localhost:5001`,
+  //   //     data: articles.articles[0],
+  //   // }).then(
+  //   //     // requestSuccess, requestFailure
+  //   // );
 
-    // axios.post(`http://localhost:5001/`,{
-    //     data:{article: articles.articles[0]}
-    // });
-    console.log(response)
-  }
+  //   // axios.post(`http://localhost:5001/`,{
+  //   //     data:{article: articles.articles[0]}
+  //   // });
+  //   console.log(response)
+  // }
 
-  useEffect(() => {
-    if (articles && articles.articles.length) {
-      checkFake()
-    }
-  }, [articles])
+  // useEffect(() => {
+  //   if (articles && articles.articles.length) {
+  //     checkFake()
+  //   }
+  // }, [articles])
 
   return (
     <div className="App">
@@ -101,7 +118,7 @@ function App() {
         <SentimentChart data={sentiments} />
         <PredictionChart data={sentiments} />
       </div> */}
-      <Dashboard news={news} setNews={setNews} sentiments={sentiments} setSentiments={setSentiments} handleFetch={handleFetch} ticker={ticker} setTicker={setTicker} stockData={stockData} setStockData={setStockData} handleSearch={handleSearch} symbol={symbol} setSymbol={setSymbol} articles={articles} setArticles={setArticles}  />
+      <Dashboard news={news} setNews={setNews} sentiments={sentiments} setSentiments={setSentiments} ticker={ticker} setTicker={setTicker} stockData={stockData} setStockData={setStockData} symbol={symbol} setSymbol={setSymbol} articles={articles} setArticles={setArticles}  />
     </div>
   );
 }

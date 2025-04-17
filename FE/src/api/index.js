@@ -3,7 +3,52 @@ import axios from 'axios';
 export const fetchNews = async (ticker) => {
   const url = `https://newsapi.org/v2/everything?q=${ticker}&apiKey=3c189487a76d4eaf952fa91189751eca`;
   const res = await axios.get(url);
-  return res.data.articles;
+
+    //   const testResponse = await axios.request({
+        //     url: 'api/detect-fake-news2/',
+        //     method: 'post',
+        //     baseURL: `http://localhost:5001`,
+        // }).then((res)=>{
+        //     console.log(res)
+        // }).catch((err)=>{
+        //     console.log(err)
+        // })
+
+        const firstTen = res.data.articles.slice(0, 10);
+
+        const promises = firstTen.map(data => {
+          return axios.request({
+            url: 'api/detect-fake-news2/',
+            method: 'post',
+            baseURL: 'http://localhost:5001',
+            data: {title: data.title}
+          })
+        }
+        );
+
+        let newsArr = []
+        
+        const responses = await Promise.all(promises);
+        responses.forEach(res => {
+          let formatRes = JSON.parse(res?.data?.label)[0][0];
+          newsArr.push(formatRes);
+        });
+
+        for (const [index, item] of firstTen.entries()) {
+          item['newsAnalysis'] = newsArr[index]
+        }
+        
+
+    // const res2 = await axios.request({
+    //       url: 'api/detect-fake-news2/',
+    //       method: 'post',
+    //       baseURL: `http://localhost:5001`,
+    //       data: res.data.article
+    // })
+
+    // console.log(res2.data,'in index.js')
+
+  return {data: firstTen};
 };
 
 // Very simple sentiment analyzer (mock)
