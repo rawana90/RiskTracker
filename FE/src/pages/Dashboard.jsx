@@ -13,6 +13,7 @@ const Dashboard = ({
   symbol, setSymbol
 }) => {
   const [timePeriod, setTimePeriod] = useState('5D');
+  
   const availableCompanies = [
     'Tata Consultancy Services (TCS)',
     'Infosys',
