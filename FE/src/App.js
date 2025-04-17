@@ -10,12 +10,12 @@ import { organisations } from './dbUtility/constants';
 
 
 function App() {
-  const [symbol, setSymbol] = useState('Tata Consultancy Services (TCS)');
+  const [symbol, setSymbol] = useState('Infosys');
   const [articles, setArticles] = useState();
   const [stockData, setStockData] = useState(null);
   const [error, setError] = useState('');
 
-  const [ticker, setTicker] = useState('Tata Consultancy Services (TCS)');
+  const [ticker, setTicker] = useState('Infosys');
   const [news, setNews] = useState([]);
   const [sentiments, setSentiments] = useState([]);
 
