@@ -3,15 +3,19 @@ import axios from 'axios';
 import { addOrganisation, addNews } from './dbUtility/indexedDB';
 import { fetchNews, analyzeSentiment } from './api';
 import Dashboard from './pages/Dashboard';
+import NewsList from './components/NewsList/index';
+import SentimentChart from './components/charts/SentimentChart/index';
+import PredictionChart from './components/charts/PredictionChart/index';
+import { organisations } from './dbUtility/constants';
 
 
 function App() {
-  const [symbol, setSymbol] = useState('infy');
+  const [symbol, setSymbol] = useState('Tata Consultancy Services (TCS)');
   const [articles, setArticles] = useState();
   const [stockData, setStockData] = useState(null);
   const [error, setError] = useState('');
 
-  const [ticker, setTicker] = useState('infy');
+  const [ticker, setTicker] = useState('Tata Consultancy Services (TCS)');
   const [news, setNews] = useState([]);
   const [sentiments, setSentiments] = useState([]);
 
@@ -29,20 +33,21 @@ function App() {
   //   })));
   // };
 
+  const handleFetch = async () => {
+    const articles = await fetchNews(ticker);
+    setArticles(articles);
+    const sentiments = articles.data.slice(0, 5).map(article => ({
+      ...article,
+      sentiment: analyzeSentiment(article.title + ' ' + article.description),
+    }));
+    setNews(sentiments);
+    setSentiments(sentiments.map((a, i) => ({
+      day: `Day ${i + 1}`,
+      sentiment: a.sentiment === 'Positive' ? 1 : a.sentiment === 'Negative' ? -1 : 0
+    })));
+  };
+
   useEffect(()=>{
-    const handleFetch = async () => {
-      const articles = await fetchNews(ticker);
-      setArticles(articles);
-      const sentiments = articles.data.slice(0, 5).map(article => ({
-        ...article,
-        sentiment: analyzeSentiment(article.title + ' ' + article.description),
-      }));
-      setNews(sentiments);
-      setSentiments(sentiments.map((a, i) => ({
-        day: `Day ${i + 1}`,
-        sentiment: a.sentiment === 'Positive' ? 1 : a.sentiment === 'Negative' ? -1 : 0
-      })));
-    };
     handleFetch()
   },[ticker])
 
@@ -94,6 +99,20 @@ function App() {
   //   }
   // }, [articles])
 
+  useEffect(() => {
+    if (ticker) {
+      handleFetch();
+    }
+  }, [ticker]);
+
+  useEffect(() => {
+    if (symbol) {
+    const orgDetails = organisations.find(org => org.name === symbol);
+    setStockData(orgDetails);
+    }
+  }, [ticker]);
+
+
   return (
     <div className="App">
       {/* <input
@@ -103,12 +122,12 @@ function App() {
         placeholder="Enter stock symbol (e.g., AAPL)"
       />
       <button onClick={handleSearch}>Search</button> */}
-      {error && <div className="error">{error}</div>}
+      {/* {error && <div className="error">{error}</div>} */}
       {/* {stockData && (
         <div>
-          <h2>Stock Data for {symbol.toUpperCase()}</h2>
-          <pre>{JSON.stringify(stockData, null, 2)}</pre>
-        </div>
+          <h2>Stock Data for {symbol.toUpperCase()}</h2> */}
+          {/* <pre>{JSON.stringify(stockData, null, 2)}</pre> */}
+        {/* </div>
       )} */}
       {/* <div style={{ padding: '2rem' }}>
         <h1>5-Day Stock Prediction</h1>
@@ -118,7 +137,14 @@ function App() {
         <SentimentChart data={sentiments} />
         <PredictionChart data={sentiments} />
       </div> */}
-      <Dashboard news={news} setNews={setNews} sentiments={sentiments} setSentiments={setSentiments} ticker={ticker} setTicker={setTicker} stockData={stockData} setStockData={setStockData} symbol={symbol} setSymbol={setSymbol} articles={articles} setArticles={setArticles}  />
+      <Dashboard
+        news={news}
+        sentiments={sentiments}
+        setTicker={setTicker}
+        stockData={stockData} 
+        symbol={symbol} 
+        setSymbol={setSymbol}
+      />
     </div>
   );
 }
