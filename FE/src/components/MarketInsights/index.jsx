@@ -19,11 +19,11 @@ const MarketInsights = ({stockData}) => {
       </div>
       <div className="flex justify-between">
         <dt className="text-sm text-gray-500">52W High</dt>
-        <dd className="text-sm font-medium text-gray-900">{oneYearHigh}</dd>
+        <dd className="text-sm font-medium text-gray-900">INR {oneYearHigh}</dd>
       </div>
       <div className="flex justify-between">
         <dt className="text-sm text-gray-500">52W Low</dt>
-        <dd className="text-sm font-medium text-gray-900">{oneYearLow}</dd>
+        <dd className="text-sm font-medium text-gray-900">INR {oneYearLow}</dd>
       </div>
       <div className="flex justify-between">
         <dt className="text-sm text-gray-500">Volume</dt>
