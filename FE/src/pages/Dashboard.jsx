@@ -32,24 +32,37 @@ const Dashboard = ({
     <div className="bg-gray-50 min-h-screen">
       <NavBar />
       <main className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6">
-          <CompanySelector
-            availableCompanies={availableCompanies}
-            onCompanySelect={handleCompanySelect}
-          />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+          <div className="col-span-1 sm:col-span-1 lg:col-span-2 bg-white shadow-lg rounded-lg p-6 h-full">
+            <CompanySelector
+              availableCompanies={availableCompanies}
+              onCompanySelect={handleCompanySelect}
+              className="w-full"
+            />
+          </div>
+          <div className="col-span-1 sm:col-span-1 lg:col-span-1 bg-white shadow-lg rounded-lg p-6 h-full">
+            <LatestNews news={news} />
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <LatestNews news={news} />
-          <SentimentChart sentiments={sentiments} />
-          <MarketInsights stockData={stockData} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+          <div className="col-span-1 sm:col-span-2 lg:col-span-2 bg-white shadow-lg rounded-lg p-6 h-full">
+            <PredictionChart
+              sentiments={sentiments}
+              symbol={symbol}
+              stockData={stockData}
+            />
+          </div>
+          <div className="col-span-1 sm:col-span-2 lg:col-span-1 bg-white shadow-lg rounded-lg p-6 h-full">
+            <SentimentChart sentiments={sentiments} />
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <StockChart stockData={stockData} />
-          <PredictionChart
-            sentiments={sentiments}
-            symbol={symbol}
-            stockData={stockData}
-          />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+          <div className="col-span-1 sm:col-span-2 lg:col-span-2 bg-white shadow-lg rounded-lg p-6 h-full">
+            <StockChart stockData={stockData} />
+          </div>
+          <div className="col-span-1 sm:col-span-2 lg:col-span-1 bg-white shadow-lg rounded-lg p-6 h-full">
+            <MarketInsights stockData={stockData} />
+          </div>
         </div>
       </main>
     </div>
