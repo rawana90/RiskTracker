@@ -37,10 +37,10 @@ const LatestNews = ({ news = dummyNews  }) => {
     news = dummyNews
   }
   
-
   return (
     <div className="bg-white rounded-lg shadow p-6 h-auto max-h-[375px] overflow-y-auto">
       <p className="text-xl font-semibold text-gray-900 mb-6">Latest News</p>
+      {/* Improve login for real news */}
       {!news?.lenght && <h3 className="text-md font-small text-gray mb-6">No News Available. Please select a company</h3>}
       <div className="space-y-6">
         {news && news.map((item, index) => (
@@ -85,7 +85,7 @@ const LatestNews = ({ news = dummyNews  }) => {
             <h2 className="text-xl font-semibold text-gray-900 mb-2">{selectedNews.title}</h2>
             <p className="text-sm text-gray-500 mb-4">{selectedNews.publishedAt}</p>
             {selectedNews.summary && (
-              <p className="text-base text-gray-700">{selectedNews.summary}</p>
+              <p className="text-base text-gray-700 max-h-96 overflow-y-auto">{selectedNews.summary}</p>
             )}
           </div>
         </div>
