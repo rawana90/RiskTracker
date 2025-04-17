@@ -26,7 +26,7 @@ const CompanySelector = ({ availableCompanies, onCompanySelect }) => {
     <div className='flex gap-16 justify-between'>
       <div>
         <label className="block text-sm font-medium text-gray-900 mb-2">
-          Select a Company:
+          Please Select a Company:
         </label>
         <div className="border border-gray-300 rounded-md p-2">
           {visibleCompanies.map((company) => (
@@ -52,7 +52,7 @@ const CompanySelector = ({ availableCompanies, onCompanySelect }) => {
           Selected Company:
         </label>
         {selectedCompany && (
-          <p className="block mt-4 text-xl font-bold text-gray-900">
+          <p className="block mt-4 text-2xl font-bold text-gray-900">
             <span className="font-semibold">{selectedCompany}</span>
           </p>
         )}
