@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import NavBar from '../components/Navbar';
 import StockChart from '../components/charts/StockChart/stockChart';
 import SentimentChart from '../components/charts/SentimentChart/sentimentChart';
@@ -8,12 +8,13 @@ import LatestNews from '../components/NewsList/newsList';
 import CompanySelector from '../components/chip/CompanySelector';
 
 const Dashboard = ({
-  news, sentiments,
-  setTicker, stockData,
-  symbol, setSymbol
+  news,
+  sentiments,
+  setTicker,
+  stockData,
+  symbol,
+  setSymbol,
 }) => {
-  const [timePeriod, setTimePeriod] = useState('5D');
-  
   const availableCompanies = [
     'Tata Consultancy Services (TCS)',
     'Infosys',
@@ -30,30 +31,37 @@ const Dashboard = ({
   return (
     <div className="bg-gray-50 min-h-screen">
       <NavBar />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-2 py-8">
-        <div className="flex items-center justify-between space-x-4 mb-8">
-          <CompanySelector
-            availableCompanies={availableCompanies}
-            onCompanySelect={handleCompanySelect}
-          />
-          <div className="flex items-center ml-4 space-x-4">
-            <select className="!rounded-button border-gray-300 text-sm focus:ring-custom focus:border-custom" onChange={(e) => setTimePeriod(e.target.value)}>
-              <option value={'5D'}>5Day</option>
-              <option value={'1M'}>1Month</option>
-              <option value={'6M'}>6Month</option>
-              <option value={'1Y'}>1Year</option>
-            </select>
+      <main className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+          <div className="col-span-1 sm:col-span-1 lg:col-span-2 bg-white shadow-lg rounded-lg p-6 h-full">
+            <CompanySelector
+              availableCompanies={availableCompanies}
+              onCompanySelect={handleCompanySelect}
+              className="w-full"
+            />
+          </div>
+          <div className="col-span-1 sm:col-span-1 lg:col-span-1 bg-white shadow-lg rounded-lg p-6 h-full">
+            <LatestNews news={news} />
           </div>
         </div>
-        <div className="flex flex-col lg:flex-row gap-8">
-          <div className="w-full lg:w-1/3 space-y-8">
-            <LatestNews news={news} />
-            <SentimentChart sentiments={sentiments} />
-            <MarketInsights stockData={stockData} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+          <div className="col-span-1 sm:col-span-2 lg:col-span-2 bg-white shadow-lg rounded-lg p-6 h-full">
+            <PredictionChart
+              sentiments={sentiments}
+              symbol={symbol}
+              stockData={stockData}
+            />
           </div>
-          <div className="flex-1 space-y-8">
-            <PredictionChart sentiments={sentiments} symbol={symbol} stockData={stockData} />
-            <StockChart sentiments={sentiments} stockData={stockData} timePeriod={timePeriod} />
+          <div className="col-span-1 sm:col-span-2 lg:col-span-1 bg-white shadow-lg rounded-lg p-6 h-full">
+            <SentimentChart sentiments={sentiments} />
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+          <div className="col-span-1 sm:col-span-2 lg:col-span-2 bg-white shadow-lg rounded-lg p-6 h-full">
+            <StockChart stockData={stockData} />
+          </div>
+          <div className="col-span-1 sm:col-span-2 lg:col-span-1 bg-white shadow-lg rounded-lg p-6 h-full">
+            <MarketInsights stockData={stockData} />
           </div>
         </div>
       </main>
