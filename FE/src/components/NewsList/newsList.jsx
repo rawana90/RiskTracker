@@ -18,6 +18,30 @@ const dummyNews = [
     publishedAt: "2025-04-15 05:45 PM",
     sentiment: "Neutral",
     summary: "Tesla has managed to keep its production targets on track despite ongoing global supply chain disruptions, according to its latest report.",
+  },
+  {
+    title: "Google faces antitrust investigation in Europe",
+    publishedAt: "2025-04-16 08:15 AM",
+    sentiment: "Negative",
+    summary: "The European Commission has launched a formal antitrust investigation into Google's advertising business, potentially leading to heavy fines.",
+  },
+  {
+    title: "Tesla maintains steady production despite supply challenges",
+    publishedAt: "2025-04-15 05:45 PM",
+    sentiment: "Neutral",
+    summary: "Tesla has managed to keep its production targets on track despite ongoing global supply chain disruptions, according to its latest report.",
+  },
+  {
+    title: "Google faces antitrust investigation in Europe",
+    publishedAt: "2025-04-16 08:15 AM",
+    sentiment: "Negative",
+    summary: "The European Commission has launched a formal antitrust investigation into Google's advertising business, potentially leading to heavy fines.",
+  },
+  {
+    title: "Tesla maintains steady production despite supply challenges",
+    publishedAt: "2025-04-15 05:45 PM",
+    sentiment: "Neutral",
+    summary: "Tesla has managed to keep its production targets on track despite ongoing global supply chain disruptions, according to its latest report.",
   }
 ];
 
@@ -38,11 +62,11 @@ const LatestNews = ({ news = dummyNews  }) => {
   }
   
   return (
-    <div className="bg-white rounded-lg shadow p-6 h-auto max-h-[375px] overflow-y-auto">
+    <div className="bg-white rounded-lg shadow p-6">
       <p className="text-xl font-semibold text-gray-900 mb-6">Latest News</p>
       {/* Improve login for real news */}
       {!news?.lenght && <h3 className="text-md font-small text-gray mb-6">No News Available. Please select a company</h3>}
-      <div className="space-y-6">
+      <div className="space-y-6 overflow-y-auto h-auto max-h-[276px]">
         {news && news.map((item, index) => (
           <div
             key={index}

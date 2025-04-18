@@ -6,7 +6,7 @@ const MarketInsights = ({stockData}) => {
   const oneYearLow = oneYearData.length ? Math.min(...oneYearData.map(item => item.low)) : "N/A";
 
   return (
-  <div className="bg-white rounded-lg shadow p-6">
+  <div className="bg-white rounded-lg shadow p-6 h-full">
     <h3 className="text-xl font-semibold text-gray-900 mb-6">Market Insights</h3>
     <dl className="space-y-6">
       <div className="flex justify-between">

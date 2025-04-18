@@ -12,7 +12,7 @@ const SentimentChart = ({ sentiments }) => {
   const averageSentiment = totalSentimentScore / sentiments.length;
   const scaledAverageSentiment = ((averageSentiment - minSentiment) / range) * 100;
 
-  const currentScore = isNaN(scaledAverageSentiment) ? 10 : scaledAverageSentiment;
+  const currentScore = isNaN(scaledAverageSentiment) ? 70 : scaledAverageSentiment;
 
   const getScoreColor = (score) => {
     if (score < 30) return "#e63946";
@@ -56,8 +56,8 @@ const SentimentChart = ({ sentiments }) => {
               lineStyle: {
                 width: 30,
                 color: [
-                  [0.3, "#e63946"],
-                  [0.6, "#f1fa3c"],
+                  [0.33, "#e63946"],
+                  [0.67, "#f1fa3c"],
                   [1, "#2a9d8f"],
                 ],
               },
