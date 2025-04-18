@@ -42,7 +42,7 @@ const Navbar = ({ availableCompanies = [], onCompanySelect, selectedCompany, set
   };
 
   return (
-    <nav className="bg-gradient-to-br from-gray-50 via-white to-gray-100 border-b border-gray-100 shadow-lg sticky top-0 z-50 h-16 md:h-24 flex items-center justify-between">
+    <nav className="bg-gradient-to-br from-gray-50 via-white to-gray-100 border-b border-gray-100 shadow-lg sticky top-0 z-50 h-12 md:h-16 flex items-center justify-between">
       <div className="max-w-8xl mx-auto px-6 lg:px-8 w-full flex items-center justify-between">
         <div className="flex items-center space-x-4">
           <div className="relative rounded-xl overflow-hidden transition-transform duration-300 hover:scale-105">
