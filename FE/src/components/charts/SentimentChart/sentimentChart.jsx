@@ -131,7 +131,7 @@ const SentimentChart = ({ sentiments }) => {
       <h2 className="text-xl font-semibold text-gray-900 mb-4">
         Sentiment Analysis
       </h2>
-      <div ref={chartRef} className="w-full h-[332px]" />
+      <div ref={chartRef} className="w-full h-[356px]" />
     </div>
   );
 };
