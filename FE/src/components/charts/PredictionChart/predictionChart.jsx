@@ -105,7 +105,7 @@ const PredictionChart = ({ sentiments, symbol, stockData }) => {
           )}
         </div>
       </div>
-      <div ref={chartRef} style={{ height: 300 }} />
+      <div ref={chartRef} style={{ height: 316 }} />
     </div>
   );
 };
