@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as echarts from 'echarts';
+import formatINR from '../../../utils/formatINR';
 
 const PredictionChart = ({ sentiments, symbol, stockData }) => {
   const chartRef = useRef(null);
@@ -28,7 +29,7 @@ const PredictionChart = ({ sentiments, symbol, stockData }) => {
       animation: false,
       tooltip: {
         trigger: 'axis',
-        valueFormatter: (value) => `INR ${value?.toFixed(2)}`,
+        valueFormatter: formatINR,
         backgroundColor: '#1f2937',
         borderColor: '#6366f1',
         borderWidth: 1,
@@ -89,7 +90,7 @@ const PredictionChart = ({ sentiments, symbol, stockData }) => {
         <div className="flex items-center">
           {predictedPrice !== null && (
             <span className="text-2xl font-bold text-gray-900 mr-3">
-              INR {predictedPrice?.toFixed(2)}
+              {formatINR(predictedPrice)}
             </span>
           )}
           {predictedChangePercent !== null && (
