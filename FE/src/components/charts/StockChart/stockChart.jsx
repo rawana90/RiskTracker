@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as echarts from 'echarts';
 import moment from 'moment';
+import formatINR from '../../../utils/formatINR';
 
 const timeOptions = ['5D', '1M', '6M', '1Y'];
 
@@ -92,7 +93,7 @@ const StockChart = ({ stockData }) => {
       ],
       tooltip: {
         trigger: 'axis',
-        valueFormatter: (value) => `INR ${value?.toFixed(2)}`,
+        valueFormatter: formatINR,
       },
     };
 
@@ -113,7 +114,7 @@ const StockChart = ({ stockData }) => {
         <div className="flex items-center">
           {latestPrice !== null && (
             <span className="text-2xl font-bold text-gray-900 mr-3">
-              INR {latestPrice?.toFixed(2)}
+              {formatINR(latestPrice)}
             </span>
           )}
           {priceChangePercent !== null && (
