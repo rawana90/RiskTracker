@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 export const fetchNews = async (ticker) => {
-  const url = `https://newsapi.org/v2/everything?q=${ticker}&apiKey=REMOVED`;
+  const url = `https://newsapi.org/v2/everything?q=${ticker}&apiKey=${process.env.REACT_APP_NEWS_API_KEY}`;
   const res = await axios.get(url);
 
     //   const testResponse = await axios.request({

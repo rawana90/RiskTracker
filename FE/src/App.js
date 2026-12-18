@@ -74,7 +74,7 @@ function App() {
   //     },
   //     {
   //       headers: {
-  //         Authorization: `Bearer REMOVED`,  // Replace with your Hugging Face API Key
+  //         Authorization: `Bearer YOUR_HF_TOKEN`,  // Replace with your Hugging Face API Key
   //       },
   //     }
   //   );
