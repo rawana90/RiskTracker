@@ -16,7 +16,7 @@ const BASE_URL = 'https://www.alphavantage.co/query';
 // const NEWS_URL = 'https://newsapi.org/v2/everything';
 
 const client = new InferenceClient({
-    apiKey: 'REMOVED',
+    apiKey: process.env.HF_TOKEN,
   });
 
 
@@ -29,7 +29,7 @@ const client = new InferenceClient({
 //                 function: 'TIME_SERIES_MONTHLY',
 //                 symbol: symbol,
 //                 interval: '5min',
-//                 apikey: "REMOVED"// REMOVED   
+//                 apikey: process.env.ALPHA_VANTAGE_API_KEY
 //             }
 //         });
 //         res.json(response.data);
@@ -41,7 +41,7 @@ const client = new InferenceClient({
 app.get('/api/news/:query', async (req, res) => {
     const query = req.params.query;
     try {
-        const response = await axios.get(`https://newsapi.org/v2/everything?q=${query}&apiKey=REMOVED`);
+        const response = await axios.get(`https://newsapi.org/v2/everything?q=${query}&apiKey=${process.env.NEWS_API_KEY}`);
         res.json(response.data);
     } catch (error) {
         res.status(500).json({ message: 'Error fetching news' });
@@ -69,7 +69,7 @@ app.post('/api/detect-fake-news', async (req, res) => {
           "https://router.huggingface.co/hf-inference/models/jy46604790/Fake-News-Bert-Detect",
           {
               headers: {
-                  Authorization: "Bearer REMOVED",
+                  Authorization: `Bearer ${process.env.HF_TOKEN}`,
                   "Content-Type": "application/json",
               },
               method: "POST",
